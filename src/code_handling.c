@@ -162,10 +162,10 @@ int cmp_function(char* oper1, char* oper2, word* code,  int count_len, int op)
 		code[ic].type = RW;
 		error=  reg_tar_coding(oper2, code, count_len);
 	}
-	else if(oper1[0] == '-' || oper1[0] == '+'  || isdigit(oper1[0])){ /* The operand is an immediate number */
+	else if(oper2[0] == '-' || oper2[0] == '+'  || isdigit(oper2[0])){ /* The operand is an immediate number */
 		code[ict].word_type.fw.taddress = 1;
 		code[ic].type = MW;
-		error = num_coding(oper1, code, count_len);
+		error = num_coding(oper2, code, count_len);
 	}
 	else if(isalpha(oper2[0])){ /* The operand is a label */
 		code[ict].word_type.fw.taddress = 3;

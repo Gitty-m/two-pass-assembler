@@ -21,7 +21,7 @@ int process(FILE* source_File, FILE* extended_file) {
 		exit(1);
 	}
 	mcro_cuur->content_size = MAX_LENGTH + 1;
-	mcro_cuur->content_mcro = (char*)malloc(mcro_cuur->content_size); 
+	mcro_cuur->content_mcro = (char*)calloc(1,mcro_cuur->content_size); /* Starts as an empty string */
 	if (mcro_cuur->content_mcro == NULL) /*If the construction of the place in the memory failed - exit the program*/
 	{
 		fprintf(stderr, "Memory allocation failed for mcro_cuur->content_mcro\n");
@@ -111,6 +111,7 @@ int process(FILE* source_File, FILE* extended_file) {
 				}
 				flag = 1;
 				strcpy(mcro_cuur->name_mcro, key_word); /* Enter the name of the current macro */
+				continue; /* A definition line is not a call */
 			}
 			mcro_found = is_mcro(key_word, mcro_head); /* Sending to check if this is a macro call line */
 

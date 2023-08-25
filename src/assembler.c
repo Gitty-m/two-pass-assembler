@@ -26,6 +26,7 @@ int main(int argc, char* argv[])
 		char* file_name;
 		ic = 0;
 		dc = 0;
+		er = 0; /* Errors in one file do not affect the next */
 		label = (labels*)calloc(1,sizeof(labels)); /* Allocating memory to a label */
 		if ((label) == NULL) /*If the construction of the place in the memory failed - exit the program*/
 		{
